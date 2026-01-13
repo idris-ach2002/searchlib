@@ -8,6 +8,7 @@ import trees.arbre.recherche.RedBlackTree;
 import trees.arbre.recherche.AVLTree;
 import trees.arbre.recherche.BTree;
 import trees.arbre.recherche.TwoThreeFourTree;
+import trees.arbre.recherche.BPlusTree;
 
 public class MainTest {
 
@@ -18,6 +19,7 @@ public class MainTest {
         test("AVL", new AVLTree());
         test("ARBRE 2-3-4", new TwoThreeFourTree());
         test("B-TREE (m = 2)", new BTree(2)); // B-arbre plus large
+        test("B+TREE (m = 2)", new BPlusTree(2));
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
