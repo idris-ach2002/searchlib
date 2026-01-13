@@ -6,6 +6,7 @@ import trees.arbre.recherche.DichotomicSearchArray;
 import trees.arbre.recherche.BinarySearchTree;
 import trees.arbre.recherche.RedBlackTree;
 import trees.arbre.recherche.AVLTree;
+import trees.arbre.recherche.TwoThreeFourTree;
 
 public class MainTest {
 
@@ -14,6 +15,7 @@ public class MainTest {
         test("ABR", new BinarySearchTree());
         test("ARN", new RedBlackTree());
         test("AVL", new AVLTree());
+        test("ARBRE 2-3-4", new TwoThreeFourTree());
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
