@@ -13,7 +13,6 @@ BIN = bin
 #           DÉTECTION DES SOURCES JAVA
 # =====================================================
 
-# Tous les fichiers .java du projet
 SOURCES = $(shell find $(SRC_MAIN) $(SRC_TEST) -name "*.java")
 
 # =====================================================
@@ -23,11 +22,11 @@ SOURCES = $(shell find $(SRC_MAIN) $(SRC_TEST) -name "*.java")
 # Structures de recherche numériques (int)
 MAIN_NUMERIC = test.MainTest
 
-# Structures lexicales (Trie, Patricia, Briandais)
+# Structures lexicales (Trie, Patricia string, Briandais)
 MAIN_TRIE = test.MainTrieTest
 
-# (Optionnel, futur)
-# MAIN_BENCH = test.MainBenchmark
+# Patricia Trie binaire (structure spéciale, test dédié)
+MAIN_PATRICIA_BINARY = test.MainPatriciaBinaryTest
 
 # =====================================================
 #                    RÈGLES
@@ -49,12 +48,12 @@ run-numeric: compile
 	$(JAVA) -cp $(BIN) $(MAIN_NUMERIC)
 
 run-trie: compile
-	@echo "🔤 Exécution — Structures lexicales (Tries)"
+	@echo "🔤 Exécution — Structures lexicales"
 	$(JAVA) -cp $(BIN) $(MAIN_TRIE)
 
-# run-bench: compile
-#	@echo "📊 Exécution — Benchmarks"
-#	$(JAVA) -cp $(BIN) $(MAIN_BENCH)
+run-patricia-binary: compile
+	@echo "🧬 Exécution — Patricia Trie binaire"
+	$(JAVA) -cp $(BIN) $(MAIN_PATRICIA_BINARY)
 
 # =====================================================
 #                 NETTOYAGE
@@ -66,4 +65,4 @@ clean:
 
 rebuild: clean compile
 
-.PHONY: all compile run-numeric run-trie clean rebuild
+.PHONY: all compile run-numeric run-trie run-patricia-binary clean rebuild

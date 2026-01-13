@@ -27,7 +27,7 @@ public class MainTest {
         test("SKIP LIST", new SkipList());
         test("TREAP", new Treap());
         test("SPLAY TREE", new SplayTree());
-        test("TRIE BINAIRE", new BinaryTrie());
+        test("TRIE BINAIRE (La représentation Binaire des entier)", new BinaryTrie());
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
