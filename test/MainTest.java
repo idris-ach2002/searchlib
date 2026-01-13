@@ -1,0 +1,55 @@
+package test;
+
+import core.SearchStructure;
+import core.TreePrintable;
+import trees.arbre.recherche.DichotomicSearchArray;
+import trees.arbre.recherche.BinarySearchTree;
+import trees.arbre.recherche.RedBlackTree;
+import trees.arbre.recherche.AVLTree;
+
+public class MainTest {
+
+    public static void main(String[] args) {
+
+        test("ABR", new BinarySearchTree());
+        test("ARN", new RedBlackTree());
+        test("AVL", new AVLTree());
+        test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
+    }
+
+    private static void test(String name, SearchStructure structure) {
+
+        System.out.println("\n===== TEST " + name + " =====");
+
+        int[] values = {20, 15, 25, 10, 18, 22, 30, 5, 12};
+
+        for (int v : values) {
+            System.out.println("Insertion de " + v);
+            structure.insert(v);
+            printState(structure);
+        }
+
+        System.out.println("\nRecherche 18 : " + structure.contains(18));
+
+        System.out.println("\nSuppression de 18");
+        structure.delete(18);
+        printState(structure);
+
+        System.out.println("Recherche 18 après suppression : "
+                + structure.contains(18));
+    }
+
+    private static void printState(SearchStructure structure) {
+
+        if (structure instanceof TreePrintable printable) {
+            System.out.println("InOrder :");
+            printable.printInOrder();
+            System.out.println("Structure :");
+            printable.printTree();
+        } else {
+            System.out.println(structure.toString());
+        }
+
+        System.out.println("----------------------------------");
+    }
+}
