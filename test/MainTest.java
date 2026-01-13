@@ -11,6 +11,7 @@ import trees.arbre.recherche.BTree;
 import trees.arbre.recherche.TwoThreeFourTree;
 import trees.arbre.recherche.BPlusTree;
 import trees.arbre.recherche.Treap;
+import trees.arbre.recherche.SplayTree;
 
 public class MainTest {
 
@@ -24,6 +25,7 @@ public class MainTest {
         test("B+TREE (m = 2)", new BPlusTree(2));
         test("SKIP LIST", new SkipList());
         test("TREAP", new Treap());
+        test("SPLAY TREE", new SplayTree());
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
