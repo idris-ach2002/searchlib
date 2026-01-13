@@ -2,6 +2,7 @@ package test;
 
 import core.SearchStructure;
 import core.TreePrintable;
+import trees.arbre.recherche.SkipList;
 import trees.arbre.recherche.DichotomicSearchArray;
 import trees.arbre.recherche.BinarySearchTree;
 import trees.arbre.recherche.RedBlackTree;
@@ -20,6 +21,7 @@ public class MainTest {
         test("ARBRE 2-3-4", new TwoThreeFourTree());
         test("B-TREE (m = 2)", new BTree(2)); // B-arbre plus large
         test("B+TREE (m = 2)", new BPlusTree(2));
+        test("SKIP LIST", new SkipList());
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
