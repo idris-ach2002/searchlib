@@ -10,6 +10,7 @@ import trees.arbre.recherche.AVLTree;
 import trees.arbre.recherche.BTree;
 import trees.arbre.recherche.TwoThreeFourTree;
 import trees.arbre.recherche.BPlusTree;
+import trees.arbre.recherche.Treap;
 
 public class MainTest {
 
@@ -22,6 +23,7 @@ public class MainTest {
         test("B-TREE (m = 2)", new BTree(2)); // B-arbre plus large
         test("B+TREE (m = 2)", new BPlusTree(2));
         test("SKIP LIST", new SkipList());
+        test("TREAP", new Treap());
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
