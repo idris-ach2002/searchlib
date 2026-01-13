@@ -3,7 +3,8 @@ package test;
 import core.StringSearchStructure;
 import core.TriePrintable;
 import trees.arbre.recherche.Trie;
-//import trees.arbre.recherche.PatriciaTrie;
+import trees.arbre.recherche.PatriciaTrie;
+import trees.arbre.recherche.PatriciaTrieString;
 //import trees.arbre.recherche.BriandaisTree;
 
 public class MainTrieTest {
@@ -11,7 +12,7 @@ public class MainTrieTest {
     public static void main(String[] args) {
 
         test("TRIE CLASSIQUE", new Trie());
-        //test("PATRICIA TRIE", new PatriciaTrie());
+        test("PATRICIA STRING TRIE", new PatriciaTrieString());
         //test("ARBRE BRIANDAIS", new BriandaisTree());
     }
 
@@ -28,6 +29,20 @@ public class MainTrieTest {
         for (String w : words) {
             System.out.println("Insertion : " + w);
             structure.insert(w);
+        }
+
+        if (structure instanceof PatriciaTrieString) {
+            System.out.println("\nRecherche 'alg' : "
+                    + ((PatriciaTrieString)structure).containsPrefix("alg"));  // true
+
+            System.out.println("\nRecherche 'o' : "
+                    + ((PatriciaTrieString)structure).containsPrefix("o")); // false
+
+            System.out.println("\nRecherche 'ar' : "
+                    + ((PatriciaTrieString)structure).containsPrefix("ar"));    // true
+
+            System.out.println("\nRecherche 'bri' : "
+                    + ((PatriciaTrieString)structure).containsPrefix("bri"));   // true
         }
 
         System.out.println("\nRecherche 'arbre' : "
