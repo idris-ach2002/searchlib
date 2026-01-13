@@ -3,7 +3,6 @@ package test;
 import core.StringSearchStructure;
 import core.TriePrintable;
 import trees.arbre.recherche.Trie;
-//import trees.arbre.recherche.BinaryTrie;
 //import trees.arbre.recherche.PatriciaTrie;
 //import trees.arbre.recherche.BriandaisTree;
 
@@ -12,7 +11,6 @@ public class MainTrieTest {
     public static void main(String[] args) {
 
         test("TRIE CLASSIQUE", new Trie());
-        //test("TRIE BINAIRE", new BinaryTrie());
         //test("PATRICIA TRIE", new PatriciaTrie());
         //test("ARBRE BRIANDAIS", new BriandaisTree());
     }
