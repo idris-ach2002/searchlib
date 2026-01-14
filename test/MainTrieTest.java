@@ -2,10 +2,9 @@ package test;
 
 import core.StringSearchStructure;
 import core.TriePrintable;
-import trees.arbre.recherche.Trie;
-import trees.arbre.recherche.PatriciaTrie;
+import trees.arbre.recherche.BriandaisTree;
 import trees.arbre.recherche.PatriciaTrieString;
-//import trees.arbre.recherche.BriandaisTree;
+import trees.arbre.recherche.Trie;
 
 public class MainTrieTest {
 
@@ -13,7 +12,7 @@ public class MainTrieTest {
 
         test("TRIE CLASSIQUE", new Trie());
         test("PATRICIA STRING TRIE", new PatriciaTrieString());
-        //test("ARBRE BRIANDAIS", new BriandaisTree());
+        test("ARBRE BRIANDAIS", new BriandaisTree());
     }
 
     private static void test(String name, StringSearchStructure structure) {
