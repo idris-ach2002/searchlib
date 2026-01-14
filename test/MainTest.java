@@ -2,6 +2,7 @@ package test;
 
 import core.SearchStructure;
 import core.TreePrintable;
+import trees.arbre.recherche.CuckooHashTable;
 import trees.arbre.recherche.AVLTree;
 import trees.arbre.recherche.BPlusTree;
 import trees.arbre.recherche.BTree;
@@ -30,6 +31,7 @@ public class MainTest {
         test("SPLAY TREE", new SplayTree());
         test("TRIE BINAIRE (La représentation Binaire des entier)", new BinaryTrie());
         test("HASH TABLE DYNAMIQUE (4096)", new HashTableDynamicChaining());
+        test("CUCKOO HASHING", new CuckooHashTable());
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
