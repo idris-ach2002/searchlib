@@ -2,17 +2,18 @@ package test;
 
 import core.SearchStructure;
 import core.TreePrintable;
-import trees.arbre.recherche.SkipList;
-import trees.arbre.recherche.DichotomicSearchArray;
-import trees.arbre.recherche.BinarySearchTree;
-import trees.arbre.recherche.RedBlackTree;
 import trees.arbre.recherche.AVLTree;
-import trees.arbre.recherche.BTree;
-import trees.arbre.recherche.TwoThreeFourTree;
 import trees.arbre.recherche.BPlusTree;
-import trees.arbre.recherche.Treap;
-import trees.arbre.recherche.SplayTree;
+import trees.arbre.recherche.BTree;
+import trees.arbre.recherche.BinarySearchTree;
 import trees.arbre.recherche.BinaryTrie;
+import trees.arbre.recherche.DichotomicSearchArray;
+import trees.arbre.recherche.RedBlackTree;
+import trees.arbre.recherche.SkipList;
+import trees.arbre.recherche.SplayTree;
+import trees.arbre.recherche.Treap;
+import trees.arbre.recherche.TwoThreeFourTree;
+import trees.arbre.recherche.HashTableDynamicChaining;
 
 public class MainTest {
 
@@ -28,6 +29,7 @@ public class MainTest {
         test("TREAP", new Treap());
         test("SPLAY TREE", new SplayTree());
         test("TRIE BINAIRE (La représentation Binaire des entier)", new BinaryTrie());
+        test("HASH TABLE DYNAMIQUE (4096)", new HashTableDynamicChaining());
         test("TABLEAU TRIÉ (RECHERCHE DICHOTOMIQUE)", new DichotomicSearchArray());
     }
 
