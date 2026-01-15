@@ -10,6 +10,14 @@ SRC_TEST = test
 BIN = bin
 
 # =====================================================
+#              LIBRAIRIES EXTERNES
+# =====================================================
+
+LIB = lib/*
+CP  = $(BIN):$(LIB)
+
+
+# =====================================================
 #           DÉTECTION DES SOURCES JAVA
 # =====================================================
 
@@ -41,7 +49,8 @@ all: compile
 compile:
 	@echo "📦 Compilation du projet..."
 	@mkdir -p $(BIN)
-	$(JAVAC) -d $(BIN) $(SOURCES)
+	$(JAVAC) -cp "$(LIB)" -d $(BIN) $(SOURCES)
+
 
 # =====================================================
 #               EXÉCUTIONS
@@ -118,6 +127,56 @@ run-all: compile
 	@echo "====================================================="
 
 
+
+
+# =====================================================
+#           EXPÉRIMENTATIONS (GÉNÉRATION CSV)
+# =====================================================
+
+exp-numeric: compile
+	@echo "📊 Expérimentation — Structures numériques"
+	$(JAVA) -cp $(CP) benchmark.numeric.SearchExperimentLauncherOrdered
+
+exp-hash: compile
+	@echo "📊 Expérimentation — Hachage"
+	$(JAVA) -cp $(CP) benchmark.hash.SearchExperimentLauncherHash
+
+exp-trie: compile
+	@echo "📊 Expérimentation — Tries"
+	$(JAVA) -cp $(CP) benchmark.trie.SearchExperimentLauncherTrie
+
+
+# =====================================================
+#           GÉNÉRATION DES COURBES (PNG)
+# =====================================================
+
+plot-numeric:
+	@echo "📈 Génération des courbes — Numérique"
+	$(JAVA) -cp $(CP) benchmark.plot.PlotSearchCurves
+
+plot-hash:
+	@echo "📈 Génération des courbes — Hachage"
+	$(JAVA) -cp $(CP) benchmark.plot.PlotSearchCurvesHash
+
+plot-trie:
+	@echo "📈 Génération des courbes — Tries"
+	$(JAVA) -cp $(CP) benchmark.plot.PlotSearchCurvesTrie
+
+
+# =====================================================
+#     PIPELINE COMPLET — EXPÉRIMENTS + COURBES
+# =====================================================
+
+experiment-all: exp-hash exp-trie exp-numeric  plot-numeric plot-hash plot-trie
+	@echo ""
+	@echo "====================================================="
+	@echo "   ✅ EXPÉRIMENTATION COMPLÈTE TERMINÉE"
+	@echo "   📂 CSV  → experiments/data/"
+	@echo "   📈 PNG  → experiments/plots/"
+	@echo "====================================================="
+
+
+
 # =====================================================
 #                 NETTOYAGE
 # =====================================================
@@ -128,4 +187,9 @@ clean:
 
 rebuild: clean compile
 
-.PHONY: all compile run-numeric run-trie run-patricia-binary clean rebuild
+.PHONY: \
+	all compile clean rebuild \
+	run-numeric run-trie run-patricia-binary run-perfect run-all \
+	exp-numeric exp-hash exp-trie \
+	plot-numeric plot-hash plot-trie \
+	experiment-all
