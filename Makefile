@@ -28,6 +28,10 @@ MAIN_TRIE = test.MainTrieTest
 # Patricia Trie binaire (structure spéciale, test dédié)
 MAIN_PATRICIA_BINARY = test.MainPatriciaBinaryTest
 
+# Hashage Parfait (structure spéciale, test dédié)
+MAIN_PERFECT = test.MainPerfectHashTest
+
+
 # =====================================================
 #                    RÈGLES
 # =====================================================
@@ -54,6 +58,65 @@ run-trie: compile
 run-patricia-binary: compile
 	@echo "🧬 Exécution — Patricia Trie binaire"
 	$(JAVA) -cp $(BIN) $(MAIN_PATRICIA_BINARY)
+
+
+run-perfect: compile
+	@echo "🧮 Exécution — Hachage parfait"
+	$(JAVA) -cp $(BIN) $(MAIN_PERFECT)
+
+
+#         LANCEMENT DU PIPELINE de TESTS A LA FOIS
+
+
+# =====================================================
+#          EXÉCUTION COMPLÈTE — TOUS LES TESTS
+# =====================================================
+
+run-all: compile
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo "====================================================="
+	@echo "        🚀 DÉBUT DES TESTS — STRUCTURES NUMÉRIQUES"
+	@echo "====================================================="
+	$(JAVA) -cp $(BIN) $(MAIN_NUMERIC)
+
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo "====================================================="
+	@echo "        🔤 DÉBUT DES TESTS — STRUCTURES LEXICALES"
+	@echo "====================================================="
+	$(JAVA) -cp $(BIN) $(MAIN_TRIE)
+
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo "====================================================="
+	@echo "        🧬 TEST — PATRICIA TRIE BINAIRE"
+	@echo "====================================================="
+	$(JAVA) -cp $(BIN) $(MAIN_PATRICIA_BINARY)
+
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo "====================================================="
+	@echo "        🧮 TEST — HACHAGE PARFAIT"
+	@echo "====================================================="
+	$(JAVA) -cp $(BIN) $(MAIN_PERFECT)
+
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo "====================================================="
+	@echo "        ✅ FIN DE TOUS LES TESTS"
+	@echo "====================================================="
+
 
 # =====================================================
 #                 NETTOYAGE
