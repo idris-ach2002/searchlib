@@ -8,6 +8,8 @@ JAVA  = java
 SRC_MAIN = src/main/java
 SRC_TEST = test
 BIN = bin
+DATA = experiments/data
+PLOTS = experiments/plots
 
 # =====================================================
 #              LIBRAIRIES EXTERNES
@@ -184,6 +186,8 @@ experiment-all: exp-hash exp-trie exp-numeric  plot-numeric plot-hash plot-trie
 clean:
 	@echo "🧹 Nettoyage..."
 	rm -rf $(BIN)
+	rm -rf $(DATA)
+	rm -rf $(PLOTS)	
 
 rebuild: clean compile
 
